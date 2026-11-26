@@ -8,3 +8,4 @@ out/
 .chalice/deployments/
 .chalice/deployed/
 .chalice/venv/
+.DS_Store
