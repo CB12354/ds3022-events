@@ -20,14 +20,16 @@ def check(event, now=None):
     for f in FIELDS:                                                        # R1 (given)
         if event.get(f) in (None, ""):
             return None, f"R1 missing {f}"
-    # TODO C1: R2 building_code is one of BUILDINGS
-    # TODO C2: R3 building_door_id is a whole number from 10 to 69 (it arrives as text, e.g. "23")
+    if event["building_code"] not in BUILDINGS:
+        return None, "Unknown building"
+    if int(event["building_door_id"]) < 10 or int(event["building_door_id"]) > 69:
+        return None, "Unknown door ID"
     # TODO C3: R4 user_identity matches USER_ID
     # TODO C4: R5 access_time is ISO 8601 WITH a time zone, and not more than MAX_FUTURE after now
     # TODO C5: R6 result is "granted" or "denied"
     # TODO C6: return a normalised copy: the six fields only, as text, access_time converted to UTC
     #          in the form YYYY-MM-DDTHH:MM:SSZ (2026-11-16T00:30:00+01:00 -> 2026-11-15T23:30:00Z)
-    raise NotImplementedError("check")
+    return {f: str(event[f]) for f in FIELDS}, None                         # for today (Session 1): R3 to R6 and UTC on Monday
 
 
 def split(document, now=None):

@@ -23,14 +23,42 @@ Resources:
       TableName: access
       BillingMode: PAY_PER_REQUEST
       AttributeDefinitions:
-        - AttributeName: event_key
-          AttributeType: S
-        - AttributeName: access_time
+        - AttributeName: event_id
           AttributeType: S
       KeySchema:
-        - AttributeName: event_key
+        - AttributeName: event_id
           KeyType: HASH
-        - AttributeName: access_time
+  
+  BuildingDailyEntries:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: tbl_building_daily_entries
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+          - AttributeName: bldg_date
+            AttributeType: S
+          - AttributeName: time_id
+            AttributeType: S
+      KeySchema:
+        - AttributeName: bldg_date
+          KeyType: HASH
+        - AttributeName: time_id
+          KeyType: RANGE
+
+  UserEntries:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: tbl_user_entries
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+          - AttributeName: user_identity
+            AttributeType: S
+          - AttributeName: time_id
+            AttributeType: S
+      KeySchema:
+        - AttributeName: user_identity
+          KeyType: HASH
+        - AttributeName: time_id
           KeyType: RANGE
 
   FileLog:
