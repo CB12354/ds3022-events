@@ -1,4 +1,3 @@
-from datetime import datetime
 """Your key design: how one event becomes DynamoDB item(s), and the keys each route queries.
 
 The three access patterns (BRIEF.md) must each be answered by a Query or a GetItem,
@@ -8,37 +7,43 @@ never a Scan:
   P3  one event by its event_id
 
 Write your design here first (it becomes "Data model" in your README):
-  3 tables, one write per table per event
-  Table 1: Access (access) (Solves P3 with GetItem)
-    PK: event_id = <event_id>
-    SK: N/A
-  Table 2: BuildingDailyEntries (tbl_building_daily_entries) (Solves P1 with Query)
-    PK: bldg_date = <building_code>#<YYYY-MM-DD>
-    SK: time_id = <access_time>#<event_id>
-  Table 3: UserEntries (tbl_user_entries) (Solves P2 with Query)
-    PK: user_identity = <user_identity>
-    SK: time_id = <access_time>#<event_id>
+  One table (access), three writes per event
+  Keys to solve P1 with Query:
+    PK = BLDG#<building_code>#<YYYY-MM-DD>
+    SK = <access_time>#<event_id>
+  Keys to solve P2 with Query:
+    PK = USER#<user_identity>
+    SK = <access_time>#<event_id>
+  Keys to solve P3 with GetItem:
+    PK = EVENT#<event_id>
+    SK = EVENT
 """
 FIELDS = ["event_id", "building_code", "building_door_id", "user_identity", "access_time", "result"]
 
-def building_pk(event):
-  bc = event["building_code"]
-  utc_time = datetime.fromisoformat(event["access_time"])
-  date = str(utc_time.date())
-  return f"{bc}#{date}"
-  
+
+def building_pk(code, date):
+    return f"BLDG#{code}#{date}"
+
+
+def user_pk(user):
+    return f"USER#{user}"
+
+
+def event_pk(event_id):
+    return f"EVENT#{event_id}"
+
 
 def items_for(event):
-    """TODO A2: the item(s) to write for one valid, normalised event.
-    Writing the same event again must produce exactly the same keys (idempotent)."""
-    sk = f"{event["access_time"]}#{event["event_id"]}"
+    """The items to write for one valid, normalised event. Same event -> same keys (idempotent)."""
+    sk = f"{event['access_time']}#{event['event_id']}"
+    date = event["access_time"][:10]
     return [
-      {"PK" : event["event_id"]},       # Access table
-      {"PK" : building_pk(event), "SK" : sk}, # Building entries table
-      {"PK" : f"{event["user_identity"]}", "SK" : sk}  # User entries table
+        {"PK": building_pk(event["building_code"], date), "SK": sk, **event},
+        {"PK": user_pk(event["user_identity"]), "SK": sk, **event},
+        {"PK": event_pk(event["event_id"]), "SK": "EVENT", **event},
     ]
 
 
 def public(item):
-    """The event as the API returns it: the six FIELDS only, without your key attributes."""
+    """Strip the keys: return the event as the API contract describes it."""
     return {f: item[f] for f in FIELDS if f in item}
