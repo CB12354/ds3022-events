@@ -9,6 +9,54 @@
 
 _(replace: the exact commands, in order, from a fresh clone of your repository. A classmate will follow them on Thu 03 Dec without asking you. Include the virtual environment, the four terminals (emulator, `kit/stack.py create`, `kit/local_lambda.py`, `chalice local`), uploading files with `kit/doors.py`, the check and the tests:)_
 
+**SETUP (Apple Silicon)**
+Clone this repository from GitHub.
+
+Set up a virtual environment with project dependencies:
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Open three new bash windows. You should have four total.  
+In the first one (Moto server):
+```bash
+moto_server -p 9324
+```
+In the second one (Lambda console):
+```bash
+cd project4
+python kit/stack.py create
+python kit/local_lambda.py
+```
+In the third one (Chalice):
+```bash
+cd project4/access-events
+chalice local --stage local --port 8000 # Make sure port 8000 isn't being used by another application
+```
+In the fourth one (Workstation):  
+Ensure the structure is working correctly by testing first:
+```bash
+cd project4/access_events
+pytest -q
+```
+The check should return 14 periods on one line followed by `14 passed in #.## seconds` on the next.  
+
+Upload two files to the bucket by using:
+```bash
+cd ..
+python kit/doors.py normal --files 2
+```
+Read the Lambda terminal to see if the files landed. Each file should display a log like this: 
+```log
+access-events - INFO - uploads/C03-34/20261201T123433-451d.json: 8 stored, 0 rejected
+13:34:33 local-lambda INFO REPORT uploads/C03-34/20261201T123433-451d.json attempt 1: 20 ms -> {'file': 'uploads/C03-34/20261201T123433-451d.json', 'status': 'ok', 'valid': 8, 'rejected': 0}
+```
+Files that land in the bucket are sent to the `project4/out` folder. 
+
+
+
 ```bash
 cd project4
 python kit/check_project.py
@@ -119,7 +167,7 @@ The test suite is written with pytest and lives in the tests subfolder of access
 | `test_after_hours` | |
 | `test_broken_json_is_rejected_not_raised` | |
 | `test_missing_date_is_400` | |
-| `test_rules` | |
+| `test_rules` | 7 tests combined into one function. These tests are to assert that the data quality rules for incoming records work. For example, a building code that's not part of the complex, a door code that's out of range, an unauthorized user, etc.|
 
 _(replace: how to run them, how many there are, what they cover (one line per test or group), and one test you made fail on purpose to prove it can fail.)_
 
