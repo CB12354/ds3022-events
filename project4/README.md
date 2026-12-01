@@ -86,13 +86,17 @@ The examples use the sample event above (`A01-23-20261201081523-7f3a`: user mst3
 
 ## Chaos round
 
+Card 1  
+uploads/E05-54/20261130T155522-3d57.json
+Building E05, Door 54
+
 | Card | Prediction | What I did | Numbers before → after | Explanation |
 |---|---|---|---|---|
-| C1 Same file twice | TODO | TODO | TODO | TODO |
-| C4 Broken config, DLQ, redrive | TODO | TODO | TODO | TODO |
-| TODO (C2, C3, C5 or C6) | TODO | TODO | TODO | TODO |
+| C1 Same file twice | File should land but events shouldn't duplicate, records with the exact same credentials automatically overwrite the existing ones  | Sent a file with doors.py and copied its key, checked counts through API calls and lambda server. Re-sent file, re-checked counts. | Files: 6 -> 6. Records: 7 -> 7. | The file landing in the bucket automatically replaces its old copy since it has the same key and its contents automatically replace the old table values since they have the same keys |
+| C4 Broken config, DLQ, redrive | Files should try to go to the table 3 times (max attempts), but fail, since the table they're trying to go to doesn't exist. Files will land in the bucket but their records will go to the dead-letter queue instead. Redriving the files should put them through the pipeline normally and have the records land correctly. | Shut off lambda console. Set the table routing to "acess" instead of "access" in the Amazon Chalice config, then restarted Lambda. Ran redrive without go. Changed the table back to the correct name and rebooted Lambda console. Redrove files to having just arrived. | Files: 7 -> 9. Records for those two buildings: 0 -> 3 and 0 -> 11 | Files tried to land in table but failed, sent to DLQ. Redrive noted the files in the DLQ. After correcting the table name, redriving the records made their records landed correctly. |
+| C2 Retry | File should land separately from the old one but its records should replace the old ones and not increase the count since they have the same keys | Retried with doors.py with the same key, then checked file and record counts for that day with API call | Files: 6 -> 7. Records: 7 -> 7 | See previous explanation: file lands with new key so it is kept, but records have the same values and partition/sort keys are based on the values of the file so they replace the old ones with the same values|
 
-![Lambda terminal during card C4](docs/TODO.png)
+![Lambda terminal during card C4](docs/C4-lambda-console.png)
 
 ## API
 
@@ -100,9 +104,26 @@ _(replace: one example call and a shortened response for each of the five routes
 
 ## Tests
 
+There are 14 tests. You run them by using this command from the access-events subfolder:
+```bash
+pytest -q
+```
+The test suite is written with pytest and lives in the tests subfolder of access-events (project4/access-events/tests). The test I failed on purpose was test_rules, where I deleted one of the data quality rules (door code out of range) and the test case with an out-of-range door condition failed.
+
+| Test | Function |
+|---|---|
+| `test_good_file_then_building_route` | |
+| `test_same_file_twice_and_duplicate_inside_file` | |
+| `test_user_route_newest_first` | |
+| `test_event_route_and_404` | |
+| `test_after_hours` | |
+| `test_broken_json_is_rejected_not_raised` | |
+| `test_missing_date_is_400` | |
+| `test_rules` | |
+
 _(replace: how to run them, how many there are, what they cover (one line per test or group), and one test you made fail on purpose to prove it can fail.)_
 
-![check_project.py output](docs/TODO.png)
+![check_project.py output](docs/pytest.png)
 
 ## Reflection
 

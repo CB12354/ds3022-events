@@ -3,13 +3,13 @@
 Add to the entry at the end of every class, and whenever you stop working. Short lines are fine.
 
 ## Session 1 · Thu 26 Nov
-- Done:
-- Next:
+- Done: Checkpoint A
+- Next: Checkpoint B
 - Blocked:
 
 ## Session 2 · Mon 30 Nov
-- Done:
-- Next:
+- Done: Checkpoint B through E
+- Next: Checkpoint F
 - Blocked:
 
 ## Between sessions · Tue 01 and Wed 02 Dec
