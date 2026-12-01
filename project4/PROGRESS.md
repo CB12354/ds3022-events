@@ -13,12 +13,12 @@ Add to the entry at the end of every class, and whenever you stop working. Short
 - Blocked:
 
 ## Between sessions · Tue 01 and Wed 02 Dec
-- Done:
-- check_project.py live checks OK (n of 15):
-- Next:
+- Done: Most of checkpoint F
+- check_project.py live checks OK (n of 15): 15/15
+- Next: Rubric revisions, student how-to check, tag and submit
 - Blocked:
 
 ## Session 3 · Thu 03 Dec
-- Done:
-- Next:
+- Done: Student how-to check, submit tag, submission
+- Next: Submit project
 - Blocked:

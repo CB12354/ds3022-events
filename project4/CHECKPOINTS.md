@@ -34,9 +34,9 @@ Tick them off in your own copy. Add an entry to **PROGRESS.md** (done / next / b
 ## Session 3 · Thu 03 Dec
 
 ### Checkpoint F: README and submission, in class
-- [ ] README complete: every heading, no `TODO` or `(replace` left; design decisions 1, 3, 4 and 5 answered (2 and 6 are optional: delete their placeholder lines if you skip them)
-- [ ] Self-check: clone your own repository into a new folder and follow your README; fix the first place you got stuck (a peer test with a classmate is welcome too)
-- [ ] `python kit/check_project.py` prints `READY`
+- [x] README complete: every heading, no `TODO` or `(replace` left; design decisions 1, 3, 4 and 5 answered (2 and 6 are optional: delete their placeholder lines if you skip them)
+- [x] Self-check: clone your own repository into a new folder and follow your README; fix the first place you got stuck (a peer test with a classmate is welcome too)
+- [x] `python kit/check_project.py` prints `READY`
 - [ ] `RUBRIC.md` Self column filled; everything committed and pushed
 - [ ] `git tag dp4-submit` and `git push origin dp4-submit`, **last**
 - [ ] Repository link + rubric on the course platform **before the end of the class**
